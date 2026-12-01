@@ -13,7 +13,7 @@ I got frustrated after trying a few other Pomodoro apps. None of them had everyt
 When I get "locked in" on a task, hours can fly by before I realise it. PencilsDown "forces" you to take regular breaks and step away from the screen. It's better for your body and your mind.
 
 Enjoy!
-— loopfold
+@loopfold
 
 ## How it works
 
