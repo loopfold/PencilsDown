@@ -3,3 +3,4 @@ build.noindex/
 DerivedData/
 *.xcodeproj/
 xcuserdata/
+PencilsDownTests/

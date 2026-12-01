@@ -32,7 +32,8 @@ targets:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - PencilsDownTests
+      - path: PencilsDownTests
+        optional: true  # tests are local-only (gitignored); clones build without them
       - path: PencilsDown/TimerEngine.swift
     settings:
       base:
