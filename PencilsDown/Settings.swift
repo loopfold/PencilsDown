@@ -86,7 +86,7 @@ struct SettingsView: View {
     }
 }
 
-struct TimerTab: View {
+private struct TimerTab: View {
     @AppStorage(Pref.work) private var work = 50
     @AppStorage(Pref.breakLength) private var breakLength = 10
     @AppStorage(Pref.warning1) private var warning1 = 2
@@ -131,7 +131,7 @@ struct TimerTab: View {
     }
 }
 
-struct SoundsTab: View {
+private struct SoundsTab: View {
     @AppStorage(Pref.warningSound) private var warningSound = "Blow"
     @AppStorage(Pref.tickSound) private var tickSound = "Tink"
     @AppStorage(Pref.endSound) private var endSound = "Purr"
@@ -175,7 +175,7 @@ struct SoundsTab: View {
     }
 }
 
-struct AppearanceTab: View {
+private struct AppearanceTab: View {
     @AppStorage(Pref.overlayWarningsOnly) private var warningsOnly = false
     @AppStorage(Pref.overlayOpacity) private var overlayOpacity = 0.4
     @AppStorage(Pref.overlayFontSize) private var overlayFontSize = 20.0
@@ -212,7 +212,7 @@ struct AppearanceTab: View {
     }
 }
 
-struct BreakTab: View {
+private struct BreakTab: View {
     @AppStorage(Pref.promptsOn) private var promptsOn = true
     @AppStorage(Pref.prompts) private var prompts = ""
     @AppStorage(Pref.welcomeMessages) private var welcome = ""

@@ -41,7 +41,7 @@ final class OverlayController {
     }
 }
 
-struct OverlayView: View {
+private struct OverlayView: View {
     let text: String
     let urgency: Urgency
     let fontSize: Double

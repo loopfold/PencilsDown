@@ -133,32 +133,6 @@ Timing changes apply from the next cycle. Sound and appearance changes apply str
 - **Pausing is deliberate.** You can pause from the menu during work time, but not during a break, and pausing or quitting asks you to confirm.
 - **There's no snooze, on purpose.**
 
-## Building the icon
-
-The app icon comes from `Design/icon-source.jpg`. To regenerate every size after changing it:
-
-```bash
-swift scripts/make-icon.swift Design/icon-source.jpg
-```
-
 ## License
 
 [MIT](LICENSE). Free to use, change and share.
-
-## Updating the screenshots
-
-The screenshots are rendered from the app's real views, using the built-in default settings:
-
-```bash
-swiftc -O -swift-version 6 -default-isolation MainActor -o build.noindex/screenshots \
-  scripts/screenshots/main.swift PencilsDown/{BreakController,OverlayController,Settings,SoundPlayer,TimerEngine}.swift \
-  && build.noindex/screenshots docs/screenshots
-```
-
-## Making a release
-
-```bash
-scripts/release.sh
-```
-
-This builds a universal (Apple Silicon + Intel), ad-hoc signed app and zips it into `build.noindex/release/`, ready to attach to a GitHub release.
