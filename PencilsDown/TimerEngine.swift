@@ -148,14 +148,15 @@ struct TimerEngine {
         sleptAt = now
     }
 
-    /// Sleep counts as idle. Work: frozen during short sleep, reset after long sleep. Break: keeps counting.
-    mutating func didWake(now: Double) -> [EngineEvent] {
+    /// Sleep counts as idle. Work: frozen during short sleep, reset after long sleep
+    /// (only if `countAsBreak`, the "Count idle time as a break" setting). Break: keeps counting.
+    mutating func didWake(now: Double, countAsBreak: Bool = true) -> [EngineEvent] {
         guard let sleptAt else { return [] }
         self.sleptAt = nil
         let slept = now - sleptAt
         switch state {
         case .working(let endsAt):
-            if slept >= config.breakLength {
+            if countAsBreak && slept >= config.breakLength {
                 state = .waitingForStart
                 return [.awaitingStart(playSound: false)]
             }

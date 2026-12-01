@@ -117,6 +117,13 @@ private func run(_ e: inout TimerEngine, from: Int, to: Int) -> [(Int, EngineEve
     #expect(e.state == .waitingForStart)
 }
 
+@Test func longSleepJustFreezesWhenIdleRuleOff() {
+    var e = TimerEngine(now: 0, config: cfg)
+    e.willSleep(now: 100)
+    #expect(e.didWake(now: 10_000, countAsBreak: false) == [])
+    #expect(e.remaining(now: 10_000) == 500)
+}
+
 @Test func wakeDuringBreak() {
     var e = TimerEngine(now: 0, config: cfg)
     _ = e.startBreakNow(now: 0)          // ends at 120
