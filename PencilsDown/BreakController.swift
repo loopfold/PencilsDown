@@ -165,7 +165,7 @@ private final class KeyableWindow: NSWindow {
 // MARK: Views
 
 @Observable
-private final class BreakState {
+final class BreakState {
     var remaining = ""
     var waiting = false
     var prompt = ""
@@ -183,7 +183,7 @@ private final class BreakState {
     }
 }
 
-private struct BreakView: View {
+struct BreakView: View {
     let state: BreakState
     let isMain: Bool
 

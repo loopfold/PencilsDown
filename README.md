@@ -22,6 +22,33 @@ Enjoy!
 3. **Take the break.** When the timer hits zero, a green overlay covers every screen. The Dock, menu bar, ⌘-Tab and Force Quit are blocked. A random prompt suggests what to do, like "Stand up and stretch".
 4. **Come back.** When the break ends you get a welcome-back message and a big green **Start** button. The next work period begins only when you press it, so the app won't run a session while you're away at lunch.
 
+## Screenshots
+
+**The corner countdown** stays small while you work, then changes colour and grows as the break gets close.
+
+<img src="docs/screenshots/countdown.png" alt="Corner countdown in four stages: working, first warning, second warning, final seconds" width="100%">
+
+**The break screen** covers every display. The only control is a small Emergency button you have to press and hold.
+
+<img src="docs/screenshots/break.png" alt="Green break screen with a 07:42 countdown, the prompt 'Stand up and stretch' and an Emergency button" width="100%">
+
+**When the break ends**, you get a welcome-back message and the next session waits for you.
+
+<img src="docs/screenshots/start.png" alt="Break-over screen saying 'Let's get back into it' above a large dark green Start button" width="100%">
+
+**Settings** let you tune it to the way you work.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/settings-timer.png" alt="Timer settings"></td>
+    <td><img src="docs/screenshots/settings-sounds.png" alt="Sound settings"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings-appearance.png" alt="Appearance settings"></td>
+    <td><img src="docs/screenshots/settings-break.png" alt="Break settings"></td>
+  </tr>
+</table>
+
 ## Features
 
 - Lives in the menu bar, with no Dock icon.
@@ -102,3 +129,13 @@ swift scripts/make-icon.swift Design/icon-source.jpg
 ## License
 
 [MIT](LICENSE). Free to use, change and share.
+
+## Updating the screenshots
+
+The screenshots are rendered from the app's real views, using the built-in default settings:
+
+```bash
+swiftc -O -swift-version 6 -default-isolation MainActor -o build.noindex/screenshots \
+  scripts/screenshots/main.swift PencilsDown/{BreakController,OverlayController,Settings,SoundPlayer,TimerEngine}.swift \
+  && build.noindex/screenshots docs/screenshots
+```
