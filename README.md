@@ -72,7 +72,22 @@ Enjoy!
 
 ## Install
 
-There's no pre-built download yet, so you build it yourself:
+### Download (easiest)
+
+1. Download **PencilsDown-x.y.zip** from the [latest release](https://github.com/loopfold/PencilsDown/releases/latest).
+2. Unzip it and drag **PencilsDown.app** into your **Applications** folder.
+3. Open it. macOS will say it can't verify the developer, because the app isn't notarised (that needs a paid Apple account). Click **Done**.
+4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to PencilsDown, then confirm. You only need to do this once per version.
+
+If you'd rather use Terminal, this removes the download block in one step:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/PencilsDown.app
+```
+
+### Build from source
+
+If you'd rather build it yourself:
 
 ```bash
 brew install xcodegen
@@ -97,7 +112,7 @@ PencilsDown asks for **Accessibility** access. To grant it, go to System Setting
 - **With access:** the break screen also blocks system shortcuts such as Mission Control, Spotlight and switching Spaces.
 - **Without access:** the break screen still works, just with a lighter lock.
 
-If you rebuild with a different signing identity, macOS forgets the permission and you'll need to grant it again.
+When you install a new version (or rebuild with a different signing identity), macOS may forget the permission. If the lock feels lighter than before, remove PencilsDown from the Accessibility list and add it again.
 
 ## Settings
 
@@ -139,3 +154,11 @@ swiftc -O -swift-version 6 -default-isolation MainActor -o build.noindex/screens
   scripts/screenshots/main.swift PencilsDown/{BreakController,OverlayController,Settings,SoundPlayer,TimerEngine}.swift \
   && build.noindex/screenshots docs/screenshots
 ```
+
+## Making a release
+
+```bash
+scripts/release.sh
+```
+
+This builds a universal (Apple Silicon + Intel), ad-hoc signed app and zips it into `build.noindex/release/`, ready to attach to a GitHub release.
